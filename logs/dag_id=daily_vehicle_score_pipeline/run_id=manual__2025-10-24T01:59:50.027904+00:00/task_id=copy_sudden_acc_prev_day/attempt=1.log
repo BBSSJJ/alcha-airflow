@@ -1,0 +1,40 @@
+[2025-10-24T01:59:55.249+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-10-24T01:59:55.257+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_vehicle_score_pipeline.copy_sudden_acc_prev_day manual__2025-10-24T01:59:50.027904+00:00 [queued]>
+[2025-10-24T01:59:55.262+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_vehicle_score_pipeline.copy_sudden_acc_prev_day manual__2025-10-24T01:59:50.027904+00:00 [queued]>
+[2025-10-24T01:59:55.262+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 1
+[2025-10-24T01:59:55.269+0000] {taskinstance.py:2888} INFO - Executing <Task(PostgresOperator): copy_sudden_acc_prev_day> on 2025-10-24 01:59:50.027904+00:00
+[2025-10-24T01:59:55.273+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=35260) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2025-10-24T01:59:55.275+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_vehicle_score_pipeline', 'copy_sudden_acc_prev_day', 'manual__2025-10-24T01:59:50.027904+00:00', '--job-id', '63', '--raw', '--subdir', 'DAGS_FOLDER/daily_vehicle_score_pipeline.py', '--cfg-path', '/tmp/tmpfb6u3scx']
+[2025-10-24T01:59:55.277+0000] {standard_task_runner.py:72} INFO - Started process 35272 to run task
+[2025-10-24T01:59:55.277+0000] {standard_task_runner.py:105} INFO - Job 63: Subtask copy_sudden_acc_prev_day
+[2025-10-24T01:59:55.318+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_vehicle_score_pipeline.copy_sudden_acc_prev_day manual__2025-10-24T01:59:50.027904+00:00 [running]> on host e215cf0a1af9
+[2025-10-24T01:59:55.623+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='vehicle-analytics' AIRFLOW_CTX_DAG_ID='daily_vehicle_score_pipeline' AIRFLOW_CTX_TASK_ID='copy_sudden_acc_prev_day' AIRFLOW_CTX_EXECUTION_DATE='2025-10-24T01:59:50.027904+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-24T01:59:50.027904+00:00'
+[2025-10-24T01:59:55.624+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2025-10-24T01:59:55.630+0000] {sql.py:266} INFO - Executing: 
+DELETE FROM sudden_acceleration
+WHERE DATEADD(hour, 9, timestamp)::DATE = '2025-10-23'::DATE;
+
+COPY sudden_acceleration
+FROM 's3://team-alcha-etl-stage/curated/event/sudden_acceleration/year=2025/month=10/day=23/'
+IAM_ROLE default
+FORMAT AS PARQUET;
+[2025-10-24T01:59:55.633+0000] {base.py:84} INFO - Retrieving connection 'redshift'
+[2025-10-24T01:59:55.636+0000] {base.py:84} INFO - Retrieving connection 'redshift'
+[2025-10-24T01:59:55.737+0000] {sql.py:509} INFO - Running statement: 
+DELETE FROM sudden_acceleration
+WHERE DATEADD(hour, 9, timestamp)::DATE = '2025-10-23'::DATE;
+
+COPY sudden_acceleration
+FROM 's3://team-alcha-etl-stage/curated/event/sudden_acceleration/year=2025/month=10/day=23/'
+IAM_ROLE default
+FORMAT AS PARQUET;, parameters: None
+[2025-10-24T01:59:58.421+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2025-10-24T01:59:58.421+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=daily_vehicle_score_pipeline, task_id=copy_sudden_acc_prev_day, run_id=manual__2025-10-24T01:59:50.027904+00:00, execution_date=20251024T015950, start_date=20251024T015955, end_date=20251024T015958
+[2025-10-24T01:59:58.468+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2025-10-24T01:59:58.475+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/models/baseoperator.py:1378: AirflowProviderDeprecationWarning: Call to deprecated class PostgresOperator. (Please use `***.providers.common.sql.operators.sql.SQLExecuteQueryOperator`.Also, you can provide `hook_params={'schema': <database>}`.)
+  result = cls.__new__(cls)
+
+[2025-10-24T01:59:58.484+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-24T01:59:58.485+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

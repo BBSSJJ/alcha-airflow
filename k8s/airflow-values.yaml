@@ -1,0 +1,81 @@
+executor: KubernetesExecutor
+airflowVersion: "2.9.1"
+defaultAirflowTag: "2.9.1"
+
+images:
+  airflow:
+    repository: apache/airflow
+    tag: "2.9.1"
+
+fernetKeySecretName: airflow-secrets
+metadataSecretName: airflow-metadata
+webserverSecretKeySecretName: airflow-webserver-secret-key
+createUserJob:
+  useHelmHooks: false
+  annotations:
+    helm.sh/hook: ""
+migrateDatabaseJob:
+  useHelmHooks: false
+  annotations:
+    helm.sh/hook: ""
+
+config:
+  core:
+    load_examples: "False"
+    sql_alchemy_conn: postgresql+psycopg2://airflow:1234@airflow-postgres.airflow.svc.cluster.local:5432/airflow
+  api_auth:
+    jwt_secret: "CHANGE_ME_PLEASE_1234567890"
+
+dags:
+  persistence:
+    enabled: false
+  gitSync:
+    enabled: true
+    repo: https://github.com/BBSSJJ/alcha-airflow.git
+    branch: main
+    depth: 1
+    subPath: dags
+    wait: 60
+    containerName: git-sync
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 50m
+        memory: 64Mi
+
+logs:
+  persistence:
+    enabled: false
+
+webserver:
+  service:
+    type: ClusterIP
+  defaultUser:
+    enabled: true
+    username: admin
+    password: "1234"
+
+statsd:
+  enabled: false
+
+redis:
+  enabled: false
+
+postgresql:
+  enabled: false
+
+data:
+  metadataConnection:
+    user: airflow
+    pass: "1234"
+    protocol: postgresql
+    host: airflow-postgres.airflow.svc.cluster.local
+    port: 5432
+    db: airflow
+    sslmode: disable
+
+triggerer:
+  persistence:
+    enabled: false

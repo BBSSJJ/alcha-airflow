@@ -1,0 +1,146 @@
+[2025-10-21T17:08:15.093+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-10-21T17:08:15.099+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: redshift_copy_load.export_to_mysql manual__2025-10-21T17:08:11.652785+00:00 [queued]>
+[2025-10-21T17:08:15.102+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: redshift_copy_load.export_to_mysql manual__2025-10-21T17:08:11.652785+00:00 [queued]>
+[2025-10-21T17:08:15.102+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 1
+[2025-10-21T17:08:15.106+0000] {taskinstance.py:2888} INFO - Executing <Task(PythonOperator): export_to_mysql> on 2025-10-21 17:08:11.652785+00:00
+[2025-10-21T17:08:15.109+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=7316) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2025-10-21T17:08:15.109+0000] {standard_task_runner.py:72} INFO - Started process 7317 to run task
+[2025-10-21T17:08:15.110+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'redshift_copy_load', 'export_to_mysql', 'manual__2025-10-21T17:08:11.652785+00:00', '--job-id', '15', '--raw', '--subdir', 'DAGS_FOLDER/redshift_copy_load.py', '--cfg-path', '/tmp/tmp5qq0b0kp']
+[2025-10-21T17:08:15.110+0000] {standard_task_runner.py:105} INFO - Job 15: Subtask export_to_mysql
+[2025-10-21T17:08:15.127+0000] {task_command.py:467} INFO - Running <TaskInstance: redshift_copy_load.export_to_mysql manual__2025-10-21T17:08:11.652785+00:00 [running]> on host e215cf0a1af9
+[2025-10-21T17:08:15.152+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='redshift_copy_load' AIRFLOW_CTX_TASK_ID='export_to_mysql' AIRFLOW_CTX_EXECUTION_DATE='2025-10-21T17:08:11.652785+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-21T17:08:11.652785+00:00'
+[2025-10-21T17:08:15.152+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2025-10-21T17:08:15.162+0000] {base.py:84} INFO - Retrieving connection 'redshift'
+[2025-10-21T17:08:15.326+0000] {sql.py:509} INFO - Running statement: SELECT  
+    vehicle_id,
+    CASE 
+        WHEN MAX(vehicle_speed) > 120 AND COUNT(CASE WHEN vehicle_speed > 100 THEN 1 END) > 20 THEN 95
+        WHEN MAX(vehicle_speed) > 120 AND COUNT(CASE WHEN vehicle_speed > 100 THEN 1 END) > 10 THEN 85
+        WHEN MAX(vehicle_speed) > 100 AND COUNT(CASE WHEN vehicle_speed > 80 THEN 1 END) > 30 THEN 75
+        WHEN MAX(vehicle_speed) > 100 AND COUNT(CASE WHEN vehicle_speed > 80 THEN 1 END) > 15 THEN 65
+        WHEN MAX(vehicle_speed) > 80 AND COUNT(CASE WHEN vehicle_speed > 80 THEN 1 END) > 20 THEN 55
+        WHEN MAX(vehicle_speed) > 80 AND COUNT(CASE WHEN vehicle_speed > 80 THEN 1 END) > 10 THEN 45
+        WHEN MAX(vehicle_speed) > 80 AND COUNT(CASE WHEN vehicle_speed > 80 THEN 1 END) > 5 THEN 35
+        WHEN MAX(vehicle_speed) > 80 AND COUNT(CASE WHEN vehicle_speed > 80 THEN 1 END) > 0 THEN 25
+        ELSE 15
+    END AS over_speed_risk
+FROM staging.realtime_data
+GROUP BY vehicle_id;
+
+, parameters: None
+[2025-10-21T17:08:15.395+0000] {sql.py:518} INFO - Rows affected: 2
+[2025-10-21T17:08:15.425+0000] {base.py:84} INFO - Retrieving connection 'mysql_local'
+[2025-10-21T17:08:15.451+0000] {base.py:84} INFO - Retrieving connection 'mysql_local'
+[2025-10-21T17:08:15.453+0000] {taskinstance.py:3310} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/redshift_copy_load.py", line 34, in export_analysis_to_mysql_callable
+    redshift_to_mysql(
+  File "/opt/airflow/dags/lib/transfers.py", line 31, in redshift_to_mysql
+    myhook.insert_rows(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 632, in insert_rows
+    cur.execute(sql, values)
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/connections.py", line 261, in query
+    _mysql.connection.query(self, query)
+MySQLdb.OperationalError: (1366, "Incorrect integer value: 'vehicle1' for column 'vehicle_id' at row 1")
+[2025-10-21T17:08:15.459+0000] {taskinstance.py:1225} INFO - Marking task as FAILED. dag_id=redshift_copy_load, task_id=export_to_mysql, run_id=manual__2025-10-21T17:08:11.652785+00:00, execution_date=20251021T170811, start_date=20251021T170815, end_date=20251021T170815
+[2025-10-21T17:08:15.465+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2025-10-21T17:08:15.465+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 15 for task export_to_mysql ((1366, "Incorrect integer value: 'vehicle1' for column 'vehicle_id' at row 1"); 7317)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 115, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3004, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3158, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3182, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/redshift_copy_load.py", line 34, in export_analysis_to_mysql_callable
+    redshift_to_mysql(
+  File "/opt/airflow/dags/lib/transfers.py", line 31, in redshift_to_mysql
+    myhook.insert_rows(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 632, in insert_rows
+    cur.execute(sql, values)
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/connections.py", line 261, in query
+    _mysql.connection.query(self, query)
+MySQLdb.OperationalError: (1366, "Incorrect integer value: 'vehicle1' for column 'vehicle_id' at row 1")
+[2025-10-21T17:08:15.499+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2025-10-21T17:08:15.508+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-21T17:08:15.508+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

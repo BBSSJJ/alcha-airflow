@@ -1,0 +1,215 @@
+[2025-10-24T05:10:28.826+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-10-24T05:10:28.834+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: monthly_driving_habit_pipeline.aggregate_driving_habit_monthly manual__2025-10-24T05:10:19.589086+00:00 [queued]>
+[2025-10-24T05:10:28.837+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: monthly_driving_habit_pipeline.aggregate_driving_habit_monthly manual__2025-10-24T05:10:19.589086+00:00 [queued]>
+[2025-10-24T05:10:28.838+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 2
+[2025-10-24T05:10:28.842+0000] {taskinstance.py:2888} INFO - Executing <Task(PostgresOperator): aggregate_driving_habit_monthly> on 2025-10-24 05:10:19.589086+00:00
+[2025-10-24T05:10:28.846+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=38073) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2025-10-24T05:10:28.847+0000] {standard_task_runner.py:72} INFO - Started process 38075 to run task
+[2025-10-24T05:10:28.847+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'monthly_driving_habit_pipeline', 'aggregate_driving_habit_monthly', 'manual__2025-10-24T05:10:19.589086+00:00', '--job-id', '127', '--raw', '--subdir', 'DAGS_FOLDER/monthly_driving_habit_pipeline.py', '--cfg-path', '/tmp/tmprryk3ult']
+[2025-10-24T05:10:28.851+0000] {standard_task_runner.py:105} INFO - Job 127: Subtask aggregate_driving_habit_monthly
+[2025-10-24T05:10:28.887+0000] {task_command.py:467} INFO - Running <TaskInstance: monthly_driving_habit_pipeline.aggregate_driving_habit_monthly manual__2025-10-24T05:10:19.589086+00:00 [running]> on host e215cf0a1af9
+[2025-10-24T05:10:29.061+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='vehicle-analytics' AIRFLOW_CTX_DAG_ID='monthly_driving_habit_pipeline' AIRFLOW_CTX_TASK_ID='aggregate_driving_habit_monthly' AIRFLOW_CTX_EXECUTION_DATE='2025-10-24T05:10:19.589086+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-24T05:10:19.589086+00:00'
+[2025-10-24T05:10:29.061+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2025-10-24T05:10:29.067+0000] {sql.py:266} INFO - Executing: 
+DELETE FROM driving_habit_monthly_stg
+WHERE analysis_month = DATE_TRUNC('month', '2025-10-23'::DATE)::DATE;
+
+INSERT INTO driving_habit_monthly_stg (
+    vehicle_id,
+    analysis_month,
+    acceleration_events,
+    lane_departure_events,
+    night_drive_ratio,
+    avg_drive_duration_minutes,
+    avg_speed,
+    avg_distance
+)
+SELECT
+    es.vehicle_id,
+    DATE_TRUNC('month', '2025-10-23'::DATE)::DATE AS analysis_month,
+
+    /* 1️⃣ 급가속 횟수 */
+    COALESCE(sa.acceleration_events, 0) AS acceleration_events,
+
+    /* 2️⃣ 차선이탈 경고 횟수 */
+    GREATEST(0, COALESCE(MAX(es.line_departure_warning_cont) - MIN(es.line_departure_warning_cont), 0)) AS lane_departure_events,
+
+    /* 3️⃣ 야간 운전 비율 */
+    ROUND(
+        COALESCE(SUM(
+            CASE
+                WHEN DATE_PART(hour, DATEADD(hour, 9, es.timestamp)) BETWEEN 20 AND 23
+                     OR DATE_PART(hour, DATEADD(hour, 9, es.timestamp)) BETWEEN 0 AND 5
+                THEN 1 ELSE 0 END
+        )::FLOAT
+        /
+        NULLIF(COUNT(CASE WHEN es.engine_status_ignition = 'ON' THEN 1 END), 0), 0)
+    , 3) AS night_drive_ratio,
+
+    /* 4️⃣ 평균 운행 시간(분) */
+    ROUND(
+        COALESCE(AVG(DATEDIFF(second, trip.start_time, trip.end_time)) / 60.0, 0)
+    , 1) AS avg_drive_duration_minutes,
+
+    /* 5️⃣ 평균 속도 */
+    ROUND(COALESCE(AVG(rd.vehicle_speed), 0), 2) AS avg_speed,
+
+    /* 6️⃣ 평균 주행거리(km) */
+    ROUND(
+        COALESCE(
+            (MAX(es.total_distance) - MIN(es.total_distance)) / NULLIF(COUNT(DISTINCT trip.trip_id), 0)
+        , 0)
+    , 2) AS avg_distance
+
+FROM engine_status es
+
+LEFT JOIN (
+    SELECT
+        vehicle_id,
+        COUNT(*) AS acceleration_events
+    FROM sudden_acceleration
+    WHERE DATEADD(hour, 9, timestamp)::DATE >= DATE_TRUNC('month', '2025-10-23'::DATE)::DATE
+      AND DATEADD(hour, 9, timestamp)::DATE < DATE_TRUNC('month', '2025-10-24'::DATE)::DATE
+    GROUP BY vehicle_id
+) sa ON sa.vehicle_id = es.vehicle_id
+
+LEFT JOIN (
+    SELECT
+        vehicle_id,
+        ROW_NUMBER() OVER (PARTITION BY vehicle_id ORDER BY MIN(timestamp)) AS trip_id,
+        MIN(timestamp) AS start_time,
+        MAX(timestamp) AS end_time
+    FROM engine_status
+    WHERE engine_status_ignition = 'ON'
+      AND DATEADD(hour, 9, timestamp)::DATE >= DATE_TRUNC('month', '2025-10-23'::DATE)::DATE
+      AND DATEADD(hour, 9, timestamp)::DATE < DATE_TRUNC('month', '2025-10-24'::DATE)::DATE
+    GROUP BY vehicle_id, DATEADD(day, DATEDIFF(day, '1970-01-01', timestamp), '1970-01-01')
+) trip ON trip.vehicle_id = es.vehicle_id
+
+LEFT JOIN (
+    SELECT
+        vehicle_id,
+        AVG(vehicle_speed) AS vehicle_speed
+    FROM realtime_data
+    WHERE vehicle_speed > 1
+      AND engine_status_ignition = 'ON'
+      AND DATEADD(hour, 9, timestamp)::DATE >= DATE_TRUNC('month', '2025-10-23'::DATE)::DATE
+      AND DATEADD(hour, 9, timestamp)::DATE < DATE_TRUNC('month', '2025-10-24'::DATE)::DATE
+    GROUP BY vehicle_id
+) rd ON rd.vehicle_id = es.vehicle_id
+
+WHERE DATEADD(hour, 9, es.timestamp)::DATE >= DATE_TRUNC('month', '2025-10-23'::DATE)::DATE
+  AND DATEADD(hour, 9, es.timestamp)::DATE < DATE_TRUNC('month', '2025-10-24'::DATE)::DATE
+  AND es.engine_status_ignition = 'ON'
+
+GROUP BY
+    es.vehicle_id,
+    COALESCE(sa.acceleration_events, 0);
+[2025-10-24T05:10:29.071+0000] {base.py:84} INFO - Retrieving connection 'redshift'
+[2025-10-24T05:10:29.074+0000] {base.py:84} INFO - Retrieving connection 'redshift'
+[2025-10-24T05:10:29.184+0000] {sql.py:509} INFO - Running statement: 
+DELETE FROM driving_habit_monthly_stg
+WHERE analysis_month = DATE_TRUNC('month', '2025-10-23'::DATE)::DATE;
+
+INSERT INTO driving_habit_monthly_stg (
+    vehicle_id,
+    analysis_month,
+    acceleration_events,
+    lane_departure_events,
+    night_drive_ratio,
+    avg_drive_duration_minutes,
+    avg_speed,
+    avg_distance
+)
+SELECT
+    es.vehicle_id,
+    DATE_TRUNC('month', '2025-10-23'::DATE)::DATE AS analysis_month,
+
+    /* 1️⃣ 급가속 횟수 */
+    COALESCE(sa.acceleration_events, 0) AS acceleration_events,
+
+    /* 2️⃣ 차선이탈 경고 횟수 */
+    GREATEST(0, COALESCE(MAX(es.line_departure_warning_cont) - MIN(es.line_departure_warning_cont), 0)) AS lane_departure_events,
+
+    /* 3️⃣ 야간 운전 비율 */
+    ROUND(
+        COALESCE(SUM(
+            CASE
+                WHEN DATE_PART(hour, DATEADD(hour, 9, es.timestamp)) BETWEEN 20 AND 23
+                     OR DATE_PART(hour, DATEADD(hour, 9, es.timestamp)) BETWEEN 0 AND 5
+                THEN 1 ELSE 0 END
+        )::FLOAT
+        /
+        NULLIF(COUNT(CASE WHEN es.engine_status_ignition = 'ON' THEN 1 END), 0), 0)
+    , 3) AS night_drive_ratio,
+
+    /* 4️⃣ 평균 운행 시간(분) */
+    ROUND(
+        COALESCE(AVG(DATEDIFF(second, trip.start_time, trip.end_time)) / 60.0, 0)
+    , 1) AS avg_drive_duration_minutes,
+
+    /* 5️⃣ 평균 속도 */
+    ROUND(COALESCE(AVG(rd.vehicle_speed), 0), 2) AS avg_speed,
+
+    /* 6️⃣ 평균 주행거리(km) */
+    ROUND(
+        COALESCE(
+            (MAX(es.total_distance) - MIN(es.total_distance)) / NULLIF(COUNT(DISTINCT trip.trip_id), 0)
+        , 0)
+    , 2) AS avg_distance
+
+FROM engine_status es
+
+LEFT JOIN (
+    SELECT
+        vehicle_id,
+        COUNT(*) AS acceleration_events
+    FROM sudden_acceleration
+    WHERE DATEADD(hour, 9, timestamp)::DATE >= DATE_TRUNC('month', '2025-10-23'::DATE)::DATE
+      AND DATEADD(hour, 9, timestamp)::DATE < DATE_TRUNC('month', '2025-10-24'::DATE)::DATE
+    GROUP BY vehicle_id
+) sa ON sa.vehicle_id = es.vehicle_id
+
+LEFT JOIN (
+    SELECT
+        vehicle_id,
+        ROW_NUMBER() OVER (PARTITION BY vehicle_id ORDER BY MIN(timestamp)) AS trip_id,
+        MIN(timestamp) AS start_time,
+        MAX(timestamp) AS end_time
+    FROM engine_status
+    WHERE engine_status_ignition = 'ON'
+      AND DATEADD(hour, 9, timestamp)::DATE >= DATE_TRUNC('month', '2025-10-23'::DATE)::DATE
+      AND DATEADD(hour, 9, timestamp)::DATE < DATE_TRUNC('month', '2025-10-24'::DATE)::DATE
+    GROUP BY vehicle_id, DATEADD(day, DATEDIFF(day, '1970-01-01', timestamp), '1970-01-01')
+) trip ON trip.vehicle_id = es.vehicle_id
+
+LEFT JOIN (
+    SELECT
+        vehicle_id,
+        AVG(vehicle_speed) AS vehicle_speed
+    FROM realtime_data
+    WHERE vehicle_speed > 1
+      AND engine_status_ignition = 'ON'
+      AND DATEADD(hour, 9, timestamp)::DATE >= DATE_TRUNC('month', '2025-10-23'::DATE)::DATE
+      AND DATEADD(hour, 9, timestamp)::DATE < DATE_TRUNC('month', '2025-10-24'::DATE)::DATE
+    GROUP BY vehicle_id
+) rd ON rd.vehicle_id = es.vehicle_id
+
+WHERE DATEADD(hour, 9, es.timestamp)::DATE >= DATE_TRUNC('month', '2025-10-23'::DATE)::DATE
+  AND DATEADD(hour, 9, es.timestamp)::DATE < DATE_TRUNC('month', '2025-10-24'::DATE)::DATE
+  AND es.engine_status_ignition = 'ON'
+
+GROUP BY
+    es.vehicle_id,
+    COALESCE(sa.acceleration_events, 0);, parameters: None
+[2025-10-24T05:10:35.220+0000] {sql.py:518} INFO - Rows affected: 0
+[2025-10-24T05:10:35.241+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2025-10-24T05:10:35.242+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=monthly_driving_habit_pipeline, task_id=aggregate_driving_habit_monthly, run_id=manual__2025-10-24T05:10:19.589086+00:00, execution_date=20251024T051019, start_date=20251024T051028, end_date=20251024T051035
+[2025-10-24T05:10:35.302+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2025-10-24T05:10:35.311+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/models/baseoperator.py:1378: AirflowProviderDeprecationWarning: Call to deprecated class PostgresOperator. (Please use `***.providers.common.sql.operators.sql.SQLExecuteQueryOperator`.Also, you can provide `hook_params={'schema': <database>}`.)
+  result = cls.__new__(cls)
+
+[2025-10-24T05:10:35.322+0000] {taskinstance.py:3900} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-10-24T05:10:35.324+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

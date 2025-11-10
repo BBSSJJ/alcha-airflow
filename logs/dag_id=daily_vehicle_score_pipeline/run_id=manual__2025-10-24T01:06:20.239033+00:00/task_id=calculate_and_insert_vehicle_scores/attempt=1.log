@@ -1,0 +1,22 @@
+[2025-10-24T01:07:37.307+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-10-24T01:07:37.315+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_vehicle_score_pipeline.calculate_and_insert_vehicle_scores manual__2025-10-24T01:06:20.239033+00:00 [queued]>
+[2025-10-24T01:07:37.321+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_vehicle_score_pipeline.calculate_and_insert_vehicle_scores manual__2025-10-24T01:06:20.239033+00:00 [queued]>
+[2025-10-24T01:07:37.321+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 2
+[2025-10-24T01:07:37.327+0000] {taskinstance.py:2888} INFO - Executing <Task(PythonOperator): calculate_and_insert_vehicle_scores> on 2025-10-24 01:06:20.239033+00:00
+[2025-10-24T01:07:37.332+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=34428) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2025-10-24T01:07:37.334+0000] {standard_task_runner.py:72} INFO - Started process 34430 to run task
+[2025-10-24T01:07:37.333+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_vehicle_score_pipeline', 'calculate_and_insert_vehicle_scores', 'manual__2025-10-24T01:06:20.239033+00:00', '--job-id', '28', '--raw', '--subdir', 'DAGS_FOLDER/daily_vehicle_score_pipeline.py', '--cfg-path', '/tmp/tmpn468012e']
+[2025-10-24T01:07:37.335+0000] {standard_task_runner.py:105} INFO - Job 28: Subtask calculate_and_insert_vehicle_scores
+[2025-10-24T01:07:37.372+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_vehicle_score_pipeline.calculate_and_insert_vehicle_scores manual__2025-10-24T01:06:20.239033+00:00 [running]> on host e215cf0a1af9
+[2025-10-24T01:07:37.570+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='vehicle-analytics' AIRFLOW_CTX_DAG_ID='daily_vehicle_score_pipeline' AIRFLOW_CTX_TASK_ID='calculate_and_insert_vehicle_scores' AIRFLOW_CTX_EXECUTION_DATE='2025-10-24T01:06:20.239033+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-24T01:06:20.239033+00:00'
+[2025-10-24T01:07:37.570+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2025-10-24T01:07:37.583+0000] {base.py:84} INFO - Retrieving connection 'redshift'
+[2025-10-24T01:07:42.490+0000] {daily_vehicle_score_pipeline.py:223} INFO - No vehicle data found for scoring. Skipping MySQL upsert.
+[2025-10-24T01:07:42.493+0000] {python.py:240} INFO - Done. Returned value was: None
+[2025-10-24T01:07:42.502+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2025-10-24T01:07:42.503+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=daily_vehicle_score_pipeline, task_id=calculate_and_insert_vehicle_scores, run_id=manual__2025-10-24T01:06:20.239033+00:00, execution_date=20251024T010620, start_date=20251024T010737, end_date=20251024T010742
+[2025-10-24T01:07:42.546+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2025-10-24T01:07:42.556+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-24T01:07:42.557+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

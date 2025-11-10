@@ -1,0 +1,145 @@
+[2025-11-10T00:32:59.028+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-11-10T00:32:59.042+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: daily_vehicle_score_pipeline.copy_engine_status_prev_day manual__2025-11-10T00:32:53.788097+00:00 [queued]>
+[2025-11-10T00:32:59.049+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: daily_vehicle_score_pipeline.copy_engine_status_prev_day manual__2025-11-10T00:32:53.788097+00:00 [queued]>
+[2025-11-10T00:32:59.049+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 1
+[2025-11-10T00:32:59.059+0000] {taskinstance.py:2888} INFO - Executing <Task(PostgresOperator): copy_engine_status_prev_day> on 2025-11-10 00:32:53.788097+00:00
+[2025-11-10T00:32:59.065+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=29250) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2025-11-10T00:32:59.068+0000] {standard_task_runner.py:72} INFO - Started process 29257 to run task
+[2025-11-10T00:32:59.068+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'daily_vehicle_score_pipeline', 'copy_engine_status_prev_day', 'manual__2025-11-10T00:32:53.788097+00:00', '--job-id', '27', '--raw', '--subdir', 'DAGS_FOLDER/daily_vehicle_score_pipeline.py', '--cfg-path', '/tmp/tmpb1xmmbb7']
+[2025-11-10T00:32:59.071+0000] {standard_task_runner.py:105} INFO - Job 27: Subtask copy_engine_status_prev_day
+[2025-11-10T00:32:59.144+0000] {task_command.py:467} INFO - Running <TaskInstance: daily_vehicle_score_pipeline.copy_engine_status_prev_day manual__2025-11-10T00:32:53.788097+00:00 [running]> on host 4ffea660d21f
+[2025-11-10T00:32:59.548+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='vehicle-analytics' AIRFLOW_CTX_DAG_ID='daily_vehicle_score_pipeline' AIRFLOW_CTX_TASK_ID='copy_engine_status_prev_day' AIRFLOW_CTX_EXECUTION_DATE='2025-11-10T00:32:53.788097+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-11-10T00:32:53.788097+00:00'
+[2025-11-10T00:32:59.549+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2025-11-10T00:32:59.554+0000] {sql.py:266} INFO - Executing: 
+DELETE FROM engine_status
+WHERE DATEADD(hour, 9, timestamp)::DATE = '2025-11-09'::DATE;
+
+COPY engine_status
+FROM 's3://team-alcha-etl-stage/curated/event/engine_status/year=2025/month=11/day=09/'
+IAM_ROLE default
+FORMAT AS PARQUET;
+[2025-11-10T00:32:59.558+0000] {base.py:84} INFO - Retrieving connection 'redshift'
+[2025-11-10T00:32:59.561+0000] {base.py:84} INFO - Retrieving connection 'redshift'
+[2025-11-10T00:32:59.680+0000] {sql.py:509} INFO - Running statement: 
+DELETE FROM engine_status
+WHERE DATEADD(hour, 9, timestamp)::DATE = '2025-11-09'::DATE;
+
+COPY engine_status
+FROM 's3://team-alcha-etl-stage/curated/event/engine_status/year=2025/month=11/day=09/'
+IAM_ROLE default
+FORMAT AS PARQUET;, parameters: None
+[2025-11-10T00:33:05.734+0000] {taskinstance.py:3310} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/operators/sql.py", line 272, in execute
+    output = hook.run(
+             ^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 456, in run
+    self._run_command(cur, sql_statement, parameters)
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 514, in _run_command
+    cur.execute(sql_statement)
+psycopg2.errors.InternalError_: S3ServiceException:The specified bucket does not exist,Status 404,Error NoSuchBucket,Rid 73QYGTZ813SMV0Z7,ExtRid kvYX1hTE9cEXZKeD+y0jZs4uSx4joE5Ny7KDmC57YtOdWeE3z1Ftfz7T3In6kwk0Wx5kS1Cgr3rpmGGtY7LFtmdinlrfSZZqhtulPjS3BUU=,CanRetry 1
+DETAIL:  
+  -----------------------------------------------
+  error:  S3ServiceException:The specified bucket does not exist,Status 404,Error NoSuchBucket,Rid 73QYGTZ813SMV0Z7,ExtRid kvYX1hTE9cEXZKeD+y0jZs4uSx4joE5Ny7KDmC57YtOdWeE3z1Ftfz7T3In6kwk0Wx5kS1Cgr3rpmGGtY7LFtmdinlrfSZZqhtulPjS3BUU=,CanRetry 1
+  code:      8001
+  context:   Listing bucket=team-alcha-etl-stage prefix=curated/event/engine_status/year=2025/month=11/day=09/
+  query:     815479[child_sequence:4]
+  location:  scan_range_manager.cpp:934
+  process:   padbmaster [pid=1073996093]
+  -----------------------------------------------
+
+
+[2025-11-10T00:33:05.746+0000] {taskinstance.py:1225} INFO - Marking task as FAILED. dag_id=daily_vehicle_score_pipeline, task_id=copy_engine_status_prev_day, run_id=manual__2025-11-10T00:32:53.788097+00:00, execution_date=20251110T003253, start_date=20251110T003259, end_date=20251110T003305
+[2025-11-10T00:33:05.753+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2025-11-10T00:33:05.753+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 27 for task copy_engine_status_prev_day (S3ServiceException:The specified bucket does not exist,Status 404,Error NoSuchBucket,Rid 73QYGTZ813SMV0Z7,ExtRid kvYX1hTE9cEXZKeD+y0jZs4uSx4joE5Ny7KDmC57YtOdWeE3z1Ftfz7T3In6kwk0Wx5kS1Cgr3rpmGGtY7LFtmdinlrfSZZqhtulPjS3BUU=,CanRetry 1
+DETAIL:  
+  -----------------------------------------------
+  error:  S3ServiceException:The specified bucket does not exist,Status 404,Error NoSuchBucket,Rid 73QYGTZ813SMV0Z7,ExtRid kvYX1hTE9cEXZKeD+y0jZs4uSx4joE5Ny7KDmC57YtOdWeE3z1Ftfz7T3In6kwk0Wx5kS1Cgr3rpmGGtY7LFtmdinlrfSZZqhtulPjS3BUU=,CanRetry 1
+  code:      8001
+  context:   Listing bucket=team-alcha-etl-stage prefix=curated/event/engine_status/year=2025/month=11/day=09/
+  query:     815479[child_sequence:4]
+  location:  scan_range_manager.cpp:934
+  process:   padbmaster [pid=1073996093]
+  -----------------------------------------------
+
+; 29257)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 115, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3004, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3158, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3182, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/operators/sql.py", line 272, in execute
+    output = hook.run(
+             ^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 456, in run
+    self._run_command(cur, sql_statement, parameters)
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/common/sql/hooks/sql.py", line 514, in _run_command
+    cur.execute(sql_statement)
+psycopg2.errors.InternalError_: S3ServiceException:The specified bucket does not exist,Status 404,Error NoSuchBucket,Rid 73QYGTZ813SMV0Z7,ExtRid kvYX1hTE9cEXZKeD+y0jZs4uSx4joE5Ny7KDmC57YtOdWeE3z1Ftfz7T3In6kwk0Wx5kS1Cgr3rpmGGtY7LFtmdinlrfSZZqhtulPjS3BUU=,CanRetry 1
+DETAIL:  
+  -----------------------------------------------
+  error:  S3ServiceException:The specified bucket does not exist,Status 404,Error NoSuchBucket,Rid 73QYGTZ813SMV0Z7,ExtRid kvYX1hTE9cEXZKeD+y0jZs4uSx4joE5Ny7KDmC57YtOdWeE3z1Ftfz7T3In6kwk0Wx5kS1Cgr3rpmGGtY7LFtmdinlrfSZZqhtulPjS3BUU=,CanRetry 1
+  code:      8001
+  context:   Listing bucket=team-alcha-etl-stage prefix=curated/event/engine_status/year=2025/month=11/day=09/
+  query:     815479[child_sequence:4]
+  location:  scan_range_manager.cpp:934
+  process:   padbmaster [pid=1073996093]
+  -----------------------------------------------
+
+
+[2025-11-10T00:33:05.769+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2025-11-10T00:33:05.777+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

@@ -1,0 +1,110 @@
+[2025-10-24T05:06:38.153+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-10-24T05:06:38.161+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: monthly_driving_habit_pipeline.ensure_redshift_tables scheduled__2025-09-01T00:30:00+00:00 [queued]>
+[2025-10-24T05:06:38.166+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: monthly_driving_habit_pipeline.ensure_redshift_tables scheduled__2025-09-01T00:30:00+00:00 [queued]>
+[2025-10-24T05:06:38.166+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 2
+[2025-10-24T05:06:38.173+0000] {taskinstance.py:2888} INFO - Executing <Task(PostgresOperator): ensure_redshift_tables> on 2025-09-01 00:30:00+00:00
+[2025-10-24T05:06:38.177+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=37961) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2025-10-24T05:06:38.177+0000] {standard_task_runner.py:72} INFO - Started process 37966 to run task
+[2025-10-24T05:06:38.178+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'monthly_driving_habit_pipeline', 'ensure_redshift_tables', 'scheduled__2025-09-01T00:30:00+00:00', '--job-id', '112', '--raw', '--subdir', 'DAGS_FOLDER/monthly_driving_habit_pipeline.py', '--cfg-path', '/tmp/tmptawxu9uw']
+[2025-10-24T05:06:38.179+0000] {standard_task_runner.py:105} INFO - Job 112: Subtask ensure_redshift_tables
+[2025-10-24T05:06:38.202+0000] {task_command.py:467} INFO - Running <TaskInstance: monthly_driving_habit_pipeline.ensure_redshift_tables scheduled__2025-09-01T00:30:00+00:00 [running]> on host e215cf0a1af9
+[2025-10-24T05:06:38.346+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='vehicle-analytics' AIRFLOW_CTX_DAG_ID='monthly_driving_habit_pipeline' AIRFLOW_CTX_TASK_ID='ensure_redshift_tables' AIRFLOW_CTX_EXECUTION_DATE='2025-09-01T00:30:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-09-01T00:30:00+00:00'
+[2025-10-24T05:06:38.346+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2025-10-24T05:06:38.352+0000] {sql.py:266} INFO - Executing: ['\n    CREATE TABLE IF NOT EXISTS realtime_data (\n        vehicle_id VARCHAR(128),\n        vehicle_speed DOUBLE PRECISION,\n        engine_rpm BIGINT,\n        engine_status_ignition VARCHAR(16),\n        throttle_position DOUBLE PRECISION,\n        wheel_speed_front_left DOUBLE PRECISION,\n        wheel_speed_front_right DOUBLE PRECISION,\n        wheel_speed_rear_left DOUBLE PRECISION,\n        wheel_speed_rear_right DOUBLE PRECISION,\n        gear_position_mode VARCHAR(16),\n        gear_position_current_gear BIGINT,\n        engine_temp DOUBLE PRECISION,\n        coolant_temp DOUBLE PRECISION,\n        side_brake_status VARCHAR(8),\n        brake_pressure DOUBLE PRECISION,\n        "timestamp" TIMESTAMP\n    );\n    ', '\n    CREATE TABLE IF NOT EXISTS periodic_data (\n        vehicle_id VARCHAR(128),\n        location_latitude DOUBLE PRECISION,\n        location_longitude DOUBLE PRECISION,\n        location_altitude DOUBLE PRECISION,\n        temperature_cabin DOUBLE PRECISION,\n        temperature_ambient DOUBLE PRECISION,\n        alternator_output DOUBLE PRECISION,\n        battery_voltage DOUBLE PRECISION,\n        tpms_front_left DOUBLE PRECISION,\n        tpms_front_right DOUBLE PRECISION,\n        tpms_rear_left DOUBLE PRECISION,\n        tpms_rear_right DOUBLE PRECISION,\n        accelerometer_x DOUBLE PRECISION,\n        accelerometer_y DOUBLE PRECISION,\n        accelerometer_z DOUBLE PRECISION,\n        fuel_level DOUBLE PRECISION,\n        engine_coolant_temp DOUBLE PRECISION,\n        transmission_oil_temp DOUBLE PRECISION,\n        "timestamp" TIMESTAMP\n    );\n    ', '\n    CREATE TABLE IF NOT EXISTS collision (\n        vehicle_id VARCHAR(128),\n        damage DOUBLE PRECISION,\n        "timestamp" TIMESTAMP\n    );\n    ', '\n    CREATE TABLE IF NOT EXISTS sudden_acceleration (\n        vehicle_id VARCHAR(128),\n        vehicle_speed DOUBLE PRECISION,\n        throttle_position DOUBLE PRECISION,\n        gear_position_mode VARCHAR(16),\n        "timestamp" TIMESTAMP\n    );\n    ', '\n    CREATE TABLE IF NOT EXISTS engine_status (\n        vehicle_id VARCHAR(128),\n        vehicle_speed DOUBLE PRECISION,\n        gear_position_mode VARCHAR(16),\n        inclination_sensor DOUBLE PRECISION,\n        side_brake_status VARCHAR(8),\n        engine_status_ignition VARCHAR(16),\n        "timestamp" TIMESTAMP,\n        dct_count BIGINT,\n        transmission_gear_change_count BIGINT,\n        abs_activation_count BIGINT,\n        suspension_shock_count BIGINT,\n        adas_sensor_fault_count BIGINT,\n        aeb_activation_count BIGINT,\n        total_distance BIGINT,\n        line_departure_warning_cont BIGINT\n    );\n    ', '\n    CREATE TABLE IF NOT EXISTS warning_light (\n        vehicle_id VARCHAR(128),\n        type VARCHAR(32),\n        "timestamp" TIMESTAMP\n    );\n    ']
+[2025-10-24T05:06:38.356+0000] {base.py:84} INFO - Retrieving connection 'redshift'
+[2025-10-24T05:06:38.360+0000] {base.py:84} INFO - Retrieving connection 'redshift'
+[2025-10-24T05:06:38.467+0000] {sql.py:509} INFO - Running statement: 
+    CREATE TABLE IF NOT EXISTS realtime_data (
+        vehicle_id VARCHAR(128),
+        vehicle_speed DOUBLE PRECISION,
+        engine_rpm BIGINT,
+        engine_status_ignition VARCHAR(16),
+        throttle_position DOUBLE PRECISION,
+        wheel_speed_front_left DOUBLE PRECISION,
+        wheel_speed_front_right DOUBLE PRECISION,
+        wheel_speed_rear_left DOUBLE PRECISION,
+        wheel_speed_rear_right DOUBLE PRECISION,
+        gear_position_mode VARCHAR(16),
+        gear_position_current_gear BIGINT,
+        engine_temp DOUBLE PRECISION,
+        coolant_temp DOUBLE PRECISION,
+        side_brake_status VARCHAR(8),
+        brake_pressure DOUBLE PRECISION,
+        "timestamp" TIMESTAMP
+    );
+    , parameters: None
+[2025-10-24T05:06:49.396+0000] {sql.py:509} INFO - Running statement: 
+    CREATE TABLE IF NOT EXISTS periodic_data (
+        vehicle_id VARCHAR(128),
+        location_latitude DOUBLE PRECISION,
+        location_longitude DOUBLE PRECISION,
+        location_altitude DOUBLE PRECISION,
+        temperature_cabin DOUBLE PRECISION,
+        temperature_ambient DOUBLE PRECISION,
+        alternator_output DOUBLE PRECISION,
+        battery_voltage DOUBLE PRECISION,
+        tpms_front_left DOUBLE PRECISION,
+        tpms_front_right DOUBLE PRECISION,
+        tpms_rear_left DOUBLE PRECISION,
+        tpms_rear_right DOUBLE PRECISION,
+        accelerometer_x DOUBLE PRECISION,
+        accelerometer_y DOUBLE PRECISION,
+        accelerometer_z DOUBLE PRECISION,
+        fuel_level DOUBLE PRECISION,
+        engine_coolant_temp DOUBLE PRECISION,
+        transmission_oil_temp DOUBLE PRECISION,
+        "timestamp" TIMESTAMP
+    );
+    , parameters: None
+[2025-10-24T05:06:50.168+0000] {sql.py:509} INFO - Running statement: 
+    CREATE TABLE IF NOT EXISTS collision (
+        vehicle_id VARCHAR(128),
+        damage DOUBLE PRECISION,
+        "timestamp" TIMESTAMP
+    );
+    , parameters: None
+[2025-10-24T05:06:50.545+0000] {sql.py:509} INFO - Running statement: 
+    CREATE TABLE IF NOT EXISTS sudden_acceleration (
+        vehicle_id VARCHAR(128),
+        vehicle_speed DOUBLE PRECISION,
+        throttle_position DOUBLE PRECISION,
+        gear_position_mode VARCHAR(16),
+        "timestamp" TIMESTAMP
+    );
+    , parameters: None
+[2025-10-24T05:06:50.968+0000] {sql.py:509} INFO - Running statement: 
+    CREATE TABLE IF NOT EXISTS engine_status (
+        vehicle_id VARCHAR(128),
+        vehicle_speed DOUBLE PRECISION,
+        gear_position_mode VARCHAR(16),
+        inclination_sensor DOUBLE PRECISION,
+        side_brake_status VARCHAR(8),
+        engine_status_ignition VARCHAR(16),
+        "timestamp" TIMESTAMP,
+        dct_count BIGINT,
+        transmission_gear_change_count BIGINT,
+        abs_activation_count BIGINT,
+        suspension_shock_count BIGINT,
+        adas_sensor_fault_count BIGINT,
+        aeb_activation_count BIGINT,
+        total_distance BIGINT,
+        line_departure_warning_cont BIGINT
+    );
+    , parameters: None
+[2025-10-24T05:06:51.383+0000] {sql.py:509} INFO - Running statement: 
+    CREATE TABLE IF NOT EXISTS warning_light (
+        vehicle_id VARCHAR(128),
+        type VARCHAR(32),
+        "timestamp" TIMESTAMP
+    );
+    , parameters: None
+[2025-10-24T05:06:51.774+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2025-10-24T05:06:51.774+0000] {taskinstance.py:352} INFO - Marking task as SUCCESS. dag_id=monthly_driving_habit_pipeline, task_id=ensure_redshift_tables, run_id=scheduled__2025-09-01T00:30:00+00:00, execution_date=20250901T003000, start_date=20251024T050638, end_date=20251024T050651
+[2025-10-24T05:06:51.819+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2025-10-24T05:06:51.825+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/models/baseoperator.py:1378: AirflowProviderDeprecationWarning: Call to deprecated class PostgresOperator. (Please use `***.providers.common.sql.operators.sql.SQLExecuteQueryOperator`.Also, you can provide `hook_params={'schema': <database>}`.)
+  result = cls.__new__(cls)
+
+[2025-10-24T05:06:51.835+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-24T05:06:51.836+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

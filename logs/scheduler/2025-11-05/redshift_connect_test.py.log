@@ -1,0 +1,477 @@
+[2025-11-05T08:15:06.632+0000] {processor.py:186} INFO - Started process (PID=64) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:15:06.633+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:15:06.634+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:06.634+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:15:06.642+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:15:06.693+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:06.693+0000] {override.py:1900} INFO - Created Permission View: can read on DAG:redshift_connect_test
+[2025-11-05T08:15:06.698+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:06.698+0000] {override.py:1900} INFO - Created Permission View: can edit on DAG:redshift_connect_test
+[2025-11-05T08:15:06.701+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:06.701+0000] {override.py:1900} INFO - Created Permission View: can delete on DAG:redshift_connect_test
+[2025-11-05T08:15:06.704+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:06.704+0000] {override.py:1900} INFO - Created Permission View: can read on DAG Run:redshift_connect_test
+[2025-11-05T08:15:06.707+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:06.707+0000] {override.py:1900} INFO - Created Permission View: menu access on DAG Run:redshift_connect_test
+[2025-11-05T08:15:06.710+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:06.710+0000] {override.py:1900} INFO - Created Permission View: can delete on DAG Run:redshift_connect_test
+[2025-11-05T08:15:06.712+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:06.712+0000] {override.py:1900} INFO - Created Permission View: can create on DAG Run:redshift_connect_test
+[2025-11-05T08:15:06.713+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:06.712+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:15:06.718+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:06.718+0000] {dag.py:3262} INFO - Creating ORM DAG for redshift_connect_test
+[2025-11-05T08:15:06.720+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:06.720+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:15:06.730+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.101 seconds
+[2025-11-05T08:15:37.333+0000] {processor.py:186} INFO - Started process (PID=77) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:15:37.333+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:15:37.334+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:37.334+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:15:37.340+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:15:37.350+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:37.350+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:15:37.356+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:15:37.356+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:15:37.363+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.033 seconds
+[2025-11-05T08:16:07.929+0000] {processor.py:186} INFO - Started process (PID=96) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:16:07.930+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:16:07.931+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:16:07.931+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:16:07.941+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:16:07.956+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:16:07.956+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:16:07.961+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:16:07.961+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:16:07.971+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.045 seconds
+[2025-11-05T08:16:38.622+0000] {processor.py:186} INFO - Started process (PID=109) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:16:38.623+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:16:38.624+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:16:38.624+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:16:38.634+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:16:38.644+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:16:38.644+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:16:38.649+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:16:38.649+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:16:38.656+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.037 seconds
+[2025-11-05T08:17:09.275+0000] {processor.py:186} INFO - Started process (PID=122) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:17:09.277+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:17:09.278+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:17:09.278+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:17:09.284+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:17:09.297+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:17:09.297+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:17:09.311+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:17:09.311+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:17:09.321+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.049 seconds
+[2025-11-05T08:17:40.016+0000] {processor.py:186} INFO - Started process (PID=135) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:17:40.016+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:17:40.017+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:17:40.017+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:17:40.023+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:17:40.032+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:17:40.032+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:17:40.116+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:17:40.115+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:17:40.122+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.109 seconds
+[2025-11-05T08:18:10.713+0000] {processor.py:186} INFO - Started process (PID=148) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:18:10.714+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:18:10.715+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:18:10.715+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:18:10.817+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:18:10.828+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:18:10.828+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:18:10.832+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:18:10.832+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:18:10.843+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.132 seconds
+[2025-11-05T08:18:41.447+0000] {processor.py:186} INFO - Started process (PID=161) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:18:41.448+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:18:41.449+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:18:41.449+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:18:41.457+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:18:41.469+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:18:41.469+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:18:41.475+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:18:41.475+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:18:41.484+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.040 seconds
+[2025-11-05T08:19:12.029+0000] {processor.py:186} INFO - Started process (PID=174) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:19:12.029+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:19:12.030+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:19:12.030+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:19:12.036+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:19:12.047+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:19:12.047+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:19:12.053+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:19:12.053+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:19:12.060+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.033 seconds
+[2025-11-05T08:19:42.567+0000] {processor.py:186} INFO - Started process (PID=187) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:19:42.568+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:19:42.569+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:19:42.568+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:19:42.574+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:19:42.584+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:19:42.584+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:19:42.590+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:19:42.590+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:19:42.596+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.032 seconds
+[2025-11-05T08:20:13.084+0000] {processor.py:186} INFO - Started process (PID=200) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:20:13.084+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:20:13.085+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:20:13.085+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:20:13.092+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:20:13.102+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:20:13.102+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:20:13.108+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:20:13.108+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:20:13.115+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.035 seconds
+[2025-11-05T08:20:43.579+0000] {processor.py:186} INFO - Started process (PID=213) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:20:43.580+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:20:43.581+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:20:43.581+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:20:43.586+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:20:43.597+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:20:43.597+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:20:43.602+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:20:43.602+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:20:43.609+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.032 seconds
+[2025-11-05T08:21:14.088+0000] {processor.py:186} INFO - Started process (PID=226) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:21:14.088+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:21:14.089+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:21:14.089+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:21:14.095+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:21:14.106+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:21:14.106+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:21:14.112+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:21:14.112+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:21:14.118+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.033 seconds
+[2025-11-05T08:21:44.626+0000] {processor.py:186} INFO - Started process (PID=239) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:21:44.626+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:21:44.628+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:21:44.628+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:21:44.637+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:21:44.650+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:21:44.650+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:21:44.656+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:21:44.656+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:21:44.666+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.043 seconds
+[2025-11-05T08:22:15.206+0000] {processor.py:186} INFO - Started process (PID=252) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:22:15.207+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:22:15.208+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:22:15.208+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:22:15.218+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:22:15.233+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:22:15.233+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:22:15.240+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:22:15.240+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:22:15.253+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.050 seconds
+[2025-11-05T08:22:45.805+0000] {processor.py:186} INFO - Started process (PID=265) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:22:45.805+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:22:45.806+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:22:45.806+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:22:45.812+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:22:45.822+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:22:45.822+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:22:45.827+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:22:45.827+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:22:45.834+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.032 seconds
+[2025-11-05T08:23:16.371+0000] {processor.py:186} INFO - Started process (PID=278) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:23:16.372+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:23:16.373+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:23:16.373+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:23:16.382+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:23:16.396+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:23:16.396+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:23:16.405+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:23:16.404+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:23:16.418+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.051 seconds
+[2025-11-05T08:23:46.868+0000] {processor.py:186} INFO - Started process (PID=291) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:23:46.869+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:23:46.871+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:23:46.870+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:23:46.881+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:23:46.892+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:23:46.892+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:23:46.900+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:23:46.900+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:23:46.910+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.045 seconds
+[2025-11-05T08:24:17.467+0000] {processor.py:186} INFO - Started process (PID=304) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:24:17.467+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:24:17.469+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:24:17.469+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:24:17.480+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:24:17.496+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:24:17.496+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:24:17.503+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:24:17.503+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:24:17.512+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.048 seconds
+[2025-11-05T08:24:48.030+0000] {processor.py:186} INFO - Started process (PID=317) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:24:48.030+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:24:48.032+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:24:48.031+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:24:48.037+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:24:48.047+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:24:48.047+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:24:48.053+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:24:48.052+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:24:48.059+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.032 seconds
+[2025-11-05T08:25:18.617+0000] {processor.py:186} INFO - Started process (PID=330) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:25:18.617+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:25:18.619+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:25:18.619+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:25:18.628+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:25:18.643+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:25:18.642+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:25:18.650+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:25:18.650+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:25:18.660+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.046 seconds
+[2025-11-05T08:25:49.256+0000] {processor.py:186} INFO - Started process (PID=343) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:25:49.257+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:25:49.258+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:25:49.258+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:25:49.264+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:25:49.275+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:25:49.275+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:25:49.280+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:25:49.280+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:25:49.289+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.036 seconds
+[2025-11-05T08:26:19.818+0000] {processor.py:186} INFO - Started process (PID=355) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:26:19.818+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:26:19.819+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:26:19.819+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:26:19.825+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:26:19.835+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:26:19.835+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:26:19.840+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:26:19.840+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:26:19.847+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.033 seconds
+[2025-11-05T08:26:50.354+0000] {processor.py:186} INFO - Started process (PID=368) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:26:50.355+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:26:50.356+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:26:50.356+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:26:50.364+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:26:50.374+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:26:50.374+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:26:50.380+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:26:50.380+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:26:50.386+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.035 seconds
+[2025-11-05T08:27:20.914+0000] {processor.py:186} INFO - Started process (PID=381) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:27:20.915+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:27:20.916+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:27:20.916+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:27:20.922+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:27:20.932+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:27:20.932+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:27:20.937+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:27:20.937+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:27:20.944+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.032 seconds
+[2025-11-05T08:27:51.452+0000] {processor.py:186} INFO - Started process (PID=394) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:27:51.452+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:27:51.454+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:27:51.453+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:27:51.460+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:27:51.469+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:27:51.469+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:27:51.475+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:27:51.475+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:27:51.481+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.032 seconds
+[2025-11-05T08:28:22.022+0000] {processor.py:186} INFO - Started process (PID=406) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:28:22.023+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:28:22.025+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:28:22.025+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:28:22.034+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:28:22.052+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:28:22.052+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:28:22.062+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:28:22.062+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:28:22.073+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.053 seconds
+[2025-11-05T08:28:52.607+0000] {processor.py:186} INFO - Started process (PID=419) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:28:52.607+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:28:52.608+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:28:52.608+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:28:52.614+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:28:52.625+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:28:52.624+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:28:52.630+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:28:52.630+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:28:52.636+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.032 seconds
+[2025-11-05T08:29:23.125+0000] {processor.py:186} INFO - Started process (PID=432) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:29:23.127+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:29:23.128+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:29:23.128+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:29:23.134+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:29:23.144+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:29:23.144+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:29:23.150+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:29:23.149+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:29:23.157+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.035 seconds
+[2025-11-05T08:29:53.690+0000] {processor.py:186} INFO - Started process (PID=445) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:29:53.690+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:29:53.692+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:29:53.692+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:29:53.698+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:29:53.708+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:29:53.708+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:29:53.714+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:29:53.714+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:29:53.720+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.033 seconds
+[2025-11-05T08:30:24.296+0000] {processor.py:186} INFO - Started process (PID=458) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:30:24.296+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:30:24.297+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:30:24.297+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:30:24.303+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:30:24.313+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:30:24.313+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:30:24.319+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:30:24.319+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:30:24.326+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.033 seconds
+[2025-11-05T08:30:54.788+0000] {processor.py:186} INFO - Started process (PID=471) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:30:54.788+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:30:54.789+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:30:54.789+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:30:54.795+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:30:54.805+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:30:54.805+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:30:54.812+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:30:54.811+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:30:54.820+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.036 seconds
+[2025-11-05T08:31:25.334+0000] {processor.py:186} INFO - Started process (PID=484) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:31:25.335+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:31:25.336+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:31:25.336+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:31:25.342+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:31:25.352+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:31:25.352+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:31:25.357+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:31:25.357+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:31:25.364+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.032 seconds
+[2025-11-05T08:31:55.881+0000] {processor.py:186} INFO - Started process (PID=497) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:31:55.882+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:31:55.883+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:31:55.883+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:31:55.888+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:31:55.899+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:31:55.898+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:31:55.904+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:31:55.904+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:31:55.911+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.032 seconds
+[2025-11-05T08:32:26.427+0000] {processor.py:186} INFO - Started process (PID=510) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:32:26.428+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:32:26.430+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:32:26.430+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:32:26.441+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:32:26.454+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:32:26.454+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:32:26.459+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:32:26.459+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:32:26.469+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.045 seconds
+[2025-11-05T08:32:56.994+0000] {processor.py:186} INFO - Started process (PID=523) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:32:56.995+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:32:56.997+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:32:56.996+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:32:57.007+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:32:57.019+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:32:57.019+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:32:57.027+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:32:57.027+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:32:57.035+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.043 seconds
+[2025-11-05T08:33:27.550+0000] {processor.py:186} INFO - Started process (PID=536) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:33:27.551+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:33:27.552+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:33:27.552+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:33:27.561+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:33:27.573+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:33:27.573+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:33:27.579+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:33:27.579+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:33:27.587+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.040 seconds
+[2025-11-05T08:33:58.132+0000] {processor.py:186} INFO - Started process (PID=549) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:33:58.132+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:33:58.135+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:33:58.135+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:33:58.141+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:33:58.151+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:33:58.151+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:33:58.157+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:33:58.157+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:33:58.164+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.035 seconds
+[2025-11-05T08:34:28.679+0000] {processor.py:186} INFO - Started process (PID=562) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:34:28.679+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:34:28.680+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:34:28.680+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:34:28.686+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:34:28.696+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:34:28.696+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:34:28.702+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:34:28.702+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:34:28.708+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.032 seconds
+[2025-11-05T08:34:59.245+0000] {processor.py:186} INFO - Started process (PID=575) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:34:59.245+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:34:59.246+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:34:59.246+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:34:59.252+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:34:59.262+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:34:59.262+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:34:59.267+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:34:59.267+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:34:59.274+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.032 seconds
+[2025-11-05T08:35:29.830+0000] {processor.py:186} INFO - Started process (PID=588) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:35:29.830+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:35:29.831+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:35:29.831+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:35:29.836+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:35:29.846+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:35:29.846+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:35:29.851+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:35:29.851+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:35:29.858+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.031 seconds
+[2025-11-05T08:36:00.339+0000] {processor.py:186} INFO - Started process (PID=601) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:36:00.340+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:36:00.341+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:36:00.341+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:36:00.348+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:36:00.360+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:36:00.360+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:36:00.365+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:36:00.365+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:36:00.374+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.037 seconds
+[2025-11-05T08:36:30.924+0000] {processor.py:186} INFO - Started process (PID=614) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:36:30.924+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:36:30.925+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:36:30.925+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:36:30.932+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:36:30.942+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:36:30.942+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:36:30.947+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:36:30.947+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:36:30.954+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.033 seconds
+[2025-11-05T08:37:01.451+0000] {processor.py:186} INFO - Started process (PID=627) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:37:01.452+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:37:01.454+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:37:01.454+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:37:01.461+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:37:01.473+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:37:01.473+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:37:01.479+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:37:01.479+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:37:01.491+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.042 seconds
+[2025-11-05T08:37:32.063+0000] {processor.py:186} INFO - Started process (PID=640) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:37:32.064+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:37:32.065+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:37:32.065+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:37:32.074+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:37:32.089+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:37:32.089+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:37:32.095+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:37:32.095+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:37:32.103+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.043 seconds
+[2025-11-05T08:38:02.716+0000] {processor.py:186} INFO - Started process (PID=653) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:38:02.717+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:38:02.718+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:38:02.718+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:38:02.725+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:38:02.736+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:38:02.736+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:38:02.746+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:38:02.746+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:38:02.755+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.041 seconds
+[2025-11-05T08:38:33.301+0000] {processor.py:186} INFO - Started process (PID=666) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:38:33.301+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:38:33.302+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:38:33.302+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:38:33.308+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:38:33.319+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:38:33.319+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:38:33.324+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:38:33.324+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:38:33.331+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.033 seconds
+[2025-11-05T08:39:03.852+0000] {processor.py:186} INFO - Started process (PID=679) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:39:03.852+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:39:03.853+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:39:03.853+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:39:03.859+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:39:03.870+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:39:03.870+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:39:03.875+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:39:03.875+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:39:03.882+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.033 seconds
+[2025-11-05T08:39:34.416+0000] {processor.py:186} INFO - Started process (PID=692) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:39:34.417+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:39:34.419+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:39:34.418+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:39:34.427+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:39:34.440+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:39:34.440+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:39:34.448+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:39:34.448+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:39:34.457+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.044 seconds
+[2025-11-05T08:40:05.069+0000] {processor.py:186} INFO - Started process (PID=705) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:40:05.070+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:40:05.071+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:40:05.071+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:40:05.077+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:40:05.087+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:40:05.087+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:40:05.092+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:40:05.092+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:40:05.099+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.033 seconds
+[2025-11-05T08:40:35.658+0000] {processor.py:186} INFO - Started process (PID=718) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:40:35.659+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:40:35.660+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:40:35.660+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:40:35.669+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:40:35.682+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:40:35.682+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:40:35.688+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:40:35.688+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:40:35.699+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.044 seconds
+[2025-11-05T08:41:06.254+0000] {processor.py:186} INFO - Started process (PID=731) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:41:06.254+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:41:06.256+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:41:06.255+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:41:06.262+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:41:06.274+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:41:06.274+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:41:06.280+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:41:06.280+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:41:06.286+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.035 seconds
+[2025-11-05T08:41:36.863+0000] {processor.py:186} INFO - Started process (PID=744) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:41:36.863+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:41:36.865+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:41:36.865+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:41:36.874+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:41:36.883+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:41:36.883+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:41:36.888+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:41:36.888+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:41:36.895+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.035 seconds
+[2025-11-05T08:42:07.438+0000] {processor.py:186} INFO - Started process (PID=757) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:42:07.439+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:42:07.440+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:42:07.440+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:42:07.450+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:42:07.461+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:42:07.461+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:42:07.468+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:42:07.468+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:42:07.478+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.043 seconds
+[2025-11-05T08:42:38.063+0000] {processor.py:186} INFO - Started process (PID=770) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:42:38.064+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:42:38.065+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:42:38.064+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:42:38.070+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:42:38.080+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:42:38.080+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:42:38.085+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:42:38.085+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:42:38.091+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.031 seconds
+[2025-11-05T08:43:08.721+0000] {processor.py:186} INFO - Started process (PID=783) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:43:08.722+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:43:08.723+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:43:08.723+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:43:08.730+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:43:08.744+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:43:08.744+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:43:08.750+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:43:08.750+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:43:08.760+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.042 seconds
+[2025-11-05T08:43:39.323+0000] {processor.py:186} INFO - Started process (PID=796) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:43:39.324+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:43:39.326+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:43:39.326+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:43:39.336+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:43:39.349+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:43:39.348+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:43:39.357+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:43:39.357+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:43:39.365+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.044 seconds
+[2025-11-05T08:44:09.953+0000] {processor.py:186} INFO - Started process (PID=809) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:44:09.953+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:44:09.954+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:44:09.954+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:44:09.959+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:44:09.969+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:44:09.969+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:44:09.974+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:44:09.974+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:44:09.980+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.030 seconds
+[2025-11-05T08:44:40.541+0000] {processor.py:186} INFO - Started process (PID=822) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:44:40.542+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:44:40.543+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:44:40.543+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:44:40.552+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:44:40.564+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:44:40.564+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:44:40.570+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:44:40.570+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:44:40.578+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.039 seconds
+[2025-11-05T08:45:11.296+0000] {processor.py:186} INFO - Started process (PID=841) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:45:11.297+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:45:11.299+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:45:11.299+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:45:11.306+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:45:11.319+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:45:11.319+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:45:11.324+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:45:11.324+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:45:11.333+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.040 seconds
+[2025-11-05T08:45:41.878+0000] {processor.py:186} INFO - Started process (PID=854) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:45:41.878+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:45:41.879+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:45:41.879+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:45:41.884+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:45:41.894+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:45:41.894+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:45:41.899+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:45:41.899+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:45:41.906+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.031 seconds
+[2025-11-05T08:46:12.499+0000] {processor.py:186} INFO - Started process (PID=867) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:46:12.499+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:46:12.501+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:46:12.501+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:46:12.510+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:46:12.524+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:46:12.524+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:46:12.530+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:46:12.530+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:46:12.540+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.044 seconds
+[2025-11-05T08:46:43.231+0000] {processor.py:186} INFO - Started process (PID=880) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:46:43.232+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:46:43.234+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:46:43.234+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:46:43.243+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:46:43.257+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:46:43.257+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:46:43.264+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:46:43.264+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:46:43.272+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.044 seconds
+[2025-11-05T08:47:13.858+0000] {processor.py:186} INFO - Started process (PID=893) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:47:13.859+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:47:13.861+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:47:13.860+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:47:13.866+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:47:13.878+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:47:13.878+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:47:13.883+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:47:13.883+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:47:13.890+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.035 seconds
+[2025-11-05T08:47:44.503+0000] {processor.py:186} INFO - Started process (PID=906) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:47:44.503+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:47:44.504+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:47:44.504+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:47:44.509+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:47:44.519+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:47:44.519+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:47:44.524+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:47:44.524+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:47:44.531+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.031 seconds
+[2025-11-05T08:48:15.166+0000] {processor.py:186} INFO - Started process (PID=919) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:48:15.166+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:48:15.167+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:48:15.167+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:48:15.172+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:48:15.182+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:48:15.182+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:48:15.187+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:48:15.187+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:48:15.193+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.030 seconds
+[2025-11-05T08:48:45.828+0000] {processor.py:186} INFO - Started process (PID=932) to work on /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:48:45.829+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/redshift_connect_test.py for tasks to queue
+[2025-11-05T08:48:45.831+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:48:45.831+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:48:45.841+0000] {processor.py:925} INFO - DAG(s) 'redshift_connect_test' retrieved from /opt/airflow/dags/redshift_connect_test.py
+[2025-11-05T08:48:45.854+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:48:45.854+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2025-11-05T08:48:45.861+0000] {logging_mixin.py:190} INFO - [2025-11-05T08:48:45.861+0000] {dag.py:4180} INFO - Setting next_dagrun for redshift_connect_test to None, run_after=None
+[2025-11-05T08:48:45.870+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/redshift_connect_test.py took 0.044 seconds

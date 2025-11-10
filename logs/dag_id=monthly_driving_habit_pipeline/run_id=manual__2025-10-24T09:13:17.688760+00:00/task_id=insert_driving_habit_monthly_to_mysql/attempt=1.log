@@ -1,0 +1,307 @@
+[2025-10-24T09:13:29.607+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-10-24T09:13:29.614+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: monthly_driving_habit_pipeline.insert_driving_habit_monthly_to_mysql manual__2025-10-24T09:13:17.688760+00:00 [queued]>
+[2025-10-24T09:13:29.618+0000] {taskinstance.py:2612} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: monthly_driving_habit_pipeline.insert_driving_habit_monthly_to_mysql manual__2025-10-24T09:13:17.688760+00:00 [queued]>
+[2025-10-24T09:13:29.618+0000] {taskinstance.py:2865} INFO - Starting attempt 1 of 1
+[2025-10-24T09:13:29.623+0000] {taskinstance.py:2888} INFO - Executing <Task(PythonOperator): insert_driving_habit_monthly_to_mysql> on 2025-10-24 09:13:17.688760+00:00
+[2025-10-24T09:13:29.625+0000] {warnings.py:112} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:70: DeprecationWarning: This process (pid=41669) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2025-10-24T09:13:29.626+0000] {standard_task_runner.py:72} INFO - Started process 41671 to run task
+[2025-10-24T09:13:29.626+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'monthly_driving_habit_pipeline', 'insert_driving_habit_monthly_to_mysql', 'manual__2025-10-24T09:13:17.688760+00:00', '--job-id', '212', '--raw', '--subdir', 'DAGS_FOLDER/monthly_driving_habit_pipeline.py', '--cfg-path', '/tmp/tmpz7_o08uz']
+[2025-10-24T09:13:29.628+0000] {standard_task_runner.py:105} INFO - Job 212: Subtask insert_driving_habit_monthly_to_mysql
+[2025-10-24T09:13:29.645+0000] {task_command.py:467} INFO - Running <TaskInstance: monthly_driving_habit_pipeline.insert_driving_habit_monthly_to_mysql manual__2025-10-24T09:13:17.688760+00:00 [running]> on host e215cf0a1af9
+[2025-10-24T09:13:29.771+0000] {taskinstance.py:3131} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='vehicle-analytics' AIRFLOW_CTX_DAG_ID='monthly_driving_habit_pipeline' AIRFLOW_CTX_TASK_ID='insert_driving_habit_monthly_to_mysql' AIRFLOW_CTX_EXECUTION_DATE='2025-10-24T09:13:17.688760+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-24T09:13:17.688760+00:00'
+[2025-10-24T09:13:29.771+0000] {taskinstance.py:731} INFO - ::endgroup::
+[2025-10-24T09:13:29.780+0000] {base.py:84} INFO - Retrieving connection 'redshift'
+[2025-10-24T09:13:29.934+0000] {base.py:84} INFO - Retrieving connection 'mysql_local'
+[2025-10-24T09:13:29.950+0000] {taskinstance.py:3310} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1890, in _execute_context
+    self.dialect.do_executemany(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/dialects/mysql/mysqldb.py", line 183, in do_executemany
+    rowcount = cursor.executemany(statement, parameters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 241, in executemany
+    return self._do_execute_many(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 275, in _do_execute_many
+    rows += self.execute(sql + postfix)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/connections.py", line 261, in query
+    _mysql.connection.query(self, query)
+MySQLdb.OperationalError: (1292, "Incorrect date value: '2025-09' for column 'analysis_month' at row 1")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/monthly_driving_habit_pipeline.py", line 297, in insert_monthly_habit_to_mysql
+    mysql_conn_ctx.execute(upsert_sql, payload)
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1385, in execute
+    return meth(self, multiparams, params, _EMPTY_EXECUTION_OPTS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 334, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1577, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1953, in _execute_context
+    self._handle_dbapi_exception(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2134, in _handle_dbapi_exception
+    util.raise_(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1890, in _execute_context
+    self.dialect.do_executemany(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/dialects/mysql/mysqldb.py", line 183, in do_executemany
+    rowcount = cursor.executemany(statement, parameters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 241, in executemany
+    return self._do_execute_many(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 275, in _do_execute_many
+    rows += self.execute(sql + postfix)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/connections.py", line 261, in query
+    _mysql.connection.query(self, query)
+sqlalchemy.exc.OperationalError: (MySQLdb.OperationalError) (1292, "Incorrect date value: '2025-09' for column 'analysis_month' at row 1")
+[SQL: 
+            INSERT INTO driving_habit_monthly (
+                vehicle_id,
+                analysis_month,
+                acceleration_events,
+                lane_departure_events,
+                night_drive_ratio,
+                avg_drive_duration_minutes,
+                avg_speed,
+                avg_distance
+            ) VALUES (
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s
+            )
+            ON DUPLICATE KEY UPDATE
+                acceleration_events = VALUES(acceleration_events),
+                lane_departure_events = VALUES(lane_departure_events),
+                night_drive_ratio = VALUES(night_drive_ratio),
+                avg_drive_duration_minutes = VALUES(avg_drive_duration_minutes),
+                avg_speed = VALUES(avg_speed),
+                avg_distance = VALUES(avg_distance)
+            ]
+[parameters: (('vehicle1', '2025-09', 389, 30, 0.275, Decimal('199.1'), 65.72, Decimal('19789')), ('vehicle3', '2025-09', 422, 30, 0.245, Decimal('201.4'), 65.6, Decimal('19548')), ('vehicle2', '2025-09', 465, 30, 0.29, Decimal('198.8'), 64.15, Decimal('19799')), ('vehicle4', '2025-09', 409, 30, 0.308, Decimal('199.4'), 66.87, Decimal('19769')), ('vehicle5', '2025-09', 415, 30, 0.252, Decimal('200.9'), 66.76, Decimal('19873')))]
+(Background on this error at: https://sqlalche.me/e/14/e3q8)
+[2025-10-24T09:13:29.959+0000] {taskinstance.py:1225} INFO - Marking task as FAILED. dag_id=monthly_driving_habit_pipeline, task_id=insert_driving_habit_monthly_to_mysql, run_id=manual__2025-10-24T09:13:17.688760+00:00, execution_date=20251024T091317, start_date=20251024T091329, end_date=20251024T091329
+[2025-10-24T09:13:29.966+0000] {taskinstance.py:340} INFO - ::group::Post task execution logs
+[2025-10-24T09:13:29.966+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 212 for task insert_driving_habit_monthly_to_mysql ((MySQLdb.OperationalError) (1292, "Incorrect date value: '2025-09' for column 'analysis_month' at row 1")
+[SQL: 
+            INSERT INTO driving_habit_monthly (
+                vehicle_id,
+                analysis_month,
+                acceleration_events,
+                lane_departure_events,
+                night_drive_ratio,
+                avg_drive_duration_minutes,
+                avg_speed,
+                avg_distance
+            ) VALUES (
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s
+            )
+            ON DUPLICATE KEY UPDATE
+                acceleration_events = VALUES(acceleration_events),
+                lane_departure_events = VALUES(lane_departure_events),
+                night_drive_ratio = VALUES(night_drive_ratio),
+                avg_drive_duration_minutes = VALUES(avg_drive_duration_minutes),
+                avg_speed = VALUES(avg_speed),
+                avg_distance = VALUES(avg_distance)
+            ]
+[parameters: (('vehicle1', '2025-09', 389, 30, 0.275, Decimal('199.1'), 65.72, Decimal('19789')), ('vehicle3', '2025-09', 422, 30, 0.245, Decimal('201.4'), 65.6, Decimal('19548')), ('vehicle2', '2025-09', 465, 30, 0.29, Decimal('198.8'), 64.15, Decimal('19799')), ('vehicle4', '2025-09', 409, 30, 0.308, Decimal('199.4'), 66.87, Decimal('19769')), ('vehicle5', '2025-09', 415, 30, 0.252, Decimal('200.9'), 66.76, Decimal('19873')))]
+(Background on this error at: https://sqlalche.me/e/14/e3q8); 41671)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1890, in _execute_context
+    self.dialect.do_executemany(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/dialects/mysql/mysqldb.py", line 183, in do_executemany
+    rowcount = cursor.executemany(statement, parameters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 241, in executemany
+    return self._do_execute_many(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 275, in _do_execute_many
+    rows += self.execute(sql + postfix)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/connections.py", line 261, in query
+    _mysql.connection.query(self, query)
+MySQLdb.OperationalError: (1292, "Incorrect date value: '2025-09' for column 'analysis_month' at row 1")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/cli.py", line 115, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3004, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 273, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3158, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3182, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 767, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 733, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 406, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/monthly_driving_habit_pipeline.py", line 297, in insert_monthly_habit_to_mysql
+    mysql_conn_ctx.execute(upsert_sql, payload)
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1385, in execute
+    return meth(self, multiparams, params, _EMPTY_EXECUTION_OPTS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 334, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1577, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1953, in _execute_context
+    self._handle_dbapi_exception(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2134, in _handle_dbapi_exception
+    util.raise_(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/util/compat.py", line 211, in raise_
+    raise exception
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1890, in _execute_context
+    self.dialect.do_executemany(
+  File "/home/airflow/.local/lib/python3.12/site-packages/sqlalchemy/dialects/mysql/mysqldb.py", line 183, in do_executemany
+    rowcount = cursor.executemany(statement, parameters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 241, in executemany
+    return self._do_execute_many(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 275, in _do_execute_many
+    rows += self.execute(sql + postfix)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/connections.py", line 261, in query
+    _mysql.connection.query(self, query)
+sqlalchemy.exc.OperationalError: (MySQLdb.OperationalError) (1292, "Incorrect date value: '2025-09' for column 'analysis_month' at row 1")
+[SQL: 
+            INSERT INTO driving_habit_monthly (
+                vehicle_id,
+                analysis_month,
+                acceleration_events,
+                lane_departure_events,
+                night_drive_ratio,
+                avg_drive_duration_minutes,
+                avg_speed,
+                avg_distance
+            ) VALUES (
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s,
+                %s
+            )
+            ON DUPLICATE KEY UPDATE
+                acceleration_events = VALUES(acceleration_events),
+                lane_departure_events = VALUES(lane_departure_events),
+                night_drive_ratio = VALUES(night_drive_ratio),
+                avg_drive_duration_minutes = VALUES(avg_drive_duration_minutes),
+                avg_speed = VALUES(avg_speed),
+                avg_distance = VALUES(avg_distance)
+            ]
+[parameters: (('vehicle1', '2025-09', 389, 30, 0.275, Decimal('199.1'), 65.72, Decimal('19789')), ('vehicle3', '2025-09', 422, 30, 0.245, Decimal('201.4'), 65.6, Decimal('19548')), ('vehicle2', '2025-09', 465, 30, 0.29, Decimal('198.8'), 64.15, Decimal('19799')), ('vehicle4', '2025-09', 409, 30, 0.308, Decimal('199.4'), 66.87, Decimal('19769')), ('vehicle5', '2025-09', 415, 30, 0.252, Decimal('200.9'), 66.76, Decimal('19873')))]
+(Background on this error at: https://sqlalche.me/e/14/e3q8)
+[2025-10-24T09:13:30.014+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2025-10-24T09:13:30.023+0000] {taskinstance.py:3900} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-24T09:13:30.023+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
